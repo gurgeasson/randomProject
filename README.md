@@ -1,7 +1,7 @@
 # randomProject
 Random Project is a multi disciplinary project that generates random numbers.</br>
 </br>
-It all started in the early 00's, with using the random feature in winamp. I realissed, that it's not so random as it supposed to be. At that point I become interrested in computer genereated random numbers and I went back to this problem every once in a while. Through this interrest I came accross videos expaining computer generated random numbers and videos on building true random number generators. This repository is my take on generating true random numbers.
+It all started in the early 00's, with using the random feature in winamp. I realised, that it's not so random as I though it would be. At that point I become interested in computer generated random numbers and I went back to this problem every once in a while. Through this interest I came across videos explaining computer generated random numbers and videos on building true random number generators. This repository is my take on generating true random numbers.
 
 #### radiationCounter
 Also this repository contains the code for the radiation counter project, as the two are closely related. I am considering though to separete the two, as it would make more sense.
