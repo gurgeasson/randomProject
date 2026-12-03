@@ -1,9 +1,8 @@
 #! /usr/bin/python
 
-###   Description   ###
-# This program interfaces with a radiation counter and rounts the hits per minute.
+###   Description   ##
+# This program interfaces with a radiation counter and counts the hits per minute.
 # I'm connecting to the INT2 pin on the radiation conunter. It's normaly LOW.
-# A logic level converter takes care of the 3.3v <--> 5v conversion between counter and pi
 
 ###   Import Modules and .py Scripts   ###
 import time # needed timestamp
