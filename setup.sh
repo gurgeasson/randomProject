@@ -56,8 +56,8 @@ if [ -s "$PROJECT_DIR/requirements.txt" ]; then
   "$VENV_DIR/bin/pip" install -r "$PROJECT_DIR/requirements.txt"
 fi
 
-echo "==> Checking that the venv can import RPi.GPIO"
-"$VENV_DIR/bin/python" -c "import RPi.GPIO as G; print('    OK, RPi.GPIO', G.VERSION)"
+echo "==> Checking that the venv can import gpiozero and lgpio"
+"$VENV_DIR/bin/python" -c "import gpiozero, lgpio; print('    OK, gpiozero', gpiozero.__version__)"
 
 if [ "$INSTALL_SERVICE" = true ]; then
   echo "==> Installing the systemd service (user: $RUN_USER, dir: $PROJECT_DIR)"
