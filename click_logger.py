@@ -20,7 +20,7 @@ from gpiozero import DigitalInputDevice
 
 # --- Settings ---------------------------------------------------------------
 PULSE_BCM_PIN = 23   # BCM (GPIO) 23 = physical pin 16 on the header
-LOG_PATH = Path(__file__) / "clicks.log"
+LOG_PATH = Path(__file__).parent / "clicks.log"
 # -----------------------------------------------------------------------------
 
 stop = threading.Event()   # set when we should shut down
