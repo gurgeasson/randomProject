@@ -16,7 +16,7 @@ import threading
 from datetime import datetime
 from pathlib import Path
 
-import RPi.GPIO as GPIO
+from gpiozero import DigitalInputDevice
 
 # --- Settings ---------------------------------------------------------------
 PULSE_BCM_PIN = 23   # BCM (GPIO) 23 = physical pin 16 on the header
@@ -48,7 +48,7 @@ def report_write_failure(err):
 
 
 def on_click(channel):
-    """Called by RPi.GPIO (in its own thread) on every rising edge."""
+    """Called by gpiozero (in its own thread) on every rising edge."""
     try:
         log_file.write(datetime.now().isoformat(timespec="milliseconds") + "\n")
     except OSError as err:   # disk full, I/O error, ...
@@ -70,23 +70,26 @@ def main():
     # Open the log BEFORE touching GPIO, so a failure leaves no pin configured.
     log_file = open_log()
 
-    GPIO.setmode(GPIO.BCM)   # use GPIO numbers, not physical pin numbers
-    # Pull-down: the input idles low, matching a board whose output idles low.
-    GPIO.setup(PULSE_BCM_PIN, GPIO.IN, pull_up_down=GPIO.PUD_DOWN)
-    GPIO.add_event_detect(PULSE_BCM_PIN, GPIO.RISING, callback=on_click)
-
-    print(f"Logging clicks on GPIO {PULSE_BCM_PIN} to {LOG_PATH}", flush=True)
-
+    sensor = None
     try:
+        # pull_up=False -> internal pull-down: the input idles low, matching a
+        # board whose output idles low and pulses high.
+        # bounce_time=None -> no software debouncing, so no real pulse is dropped.
+        sensor = DigitalInputDevice(PULSE_BCM_PIN, pull_up=False, bounce_time=None)
+        sensor.when_activated = on_click   # fires on the rising edge
+
+        print(f"Logging clicks on GPIO {PULSE_BCM_PIN} to {LOG_PATH}", flush=True)
         stop.wait()   # sleep until a stop signal arrives; no busy loop
     finally:
-        GPIO.remove_event_detect(PULSE_BCM_PIN)
-        GPIO.cleanup()
+        # Runs even if the GPIO setup above raised, so nothing is left claimed.
+        if sensor is not None:
+            sensor.close()   # releases the pin
         try:
             log_file.close()   # close() flushes, so it can fail too
         except OSError as err:
             report_write_failure(err)
         print("Stopped.", flush=True)
+
 
     sys.exit(1 if write_failed.is_set() else 0)
 

@@ -19,7 +19,7 @@ RUN_USER="$(id -un)"
 
 # System packages the project needs (the venv reads these via
 # --system-site-packages, which avoids slow compiles on a Pi 1).
-APT_PACKAGES="python3-venv python3-rpi.gpio"
+APT_PACKAGES="python3-venv python3-gpiozero python3-lgpio"
 
 INSTALL_SERVICE=false
 REMOVE_SERVICE=false
